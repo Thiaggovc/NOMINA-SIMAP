@@ -1,0 +1,4 @@
+# Capturas y PDF de prueba (no se suben)
+captura-*.png
+*.pdf
+.DS_Store

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   PALETA OFICIAL · Sistema Grupo SIMAP
+   --------------------------------------------------------------------------
+   Regla de uso (aplicar SIEMPRE en todo el sistema):
+   1. IDENTIDAD: azul SIMAP, blanco y negro son la base. Todo lo que sea
+      marca, acción principal, selección o enlace va en azul.
+   2. NOCHE: los fondos oscuros (login y menú lateral) usan la familia
+      "noche": negros con matiz azul, nunca grises planos.
+   3. COMPLEMENTARIO: el azul SIMAP está en el tono 206° del círculo
+      cromático; su opuesto es el naranja (tono 26°). Se usa SOLO en
+      detalles pequeños que no llevan azul: marcadores, puntos, insignias
+      de "Borrador", avisos, separadores de sección. Nunca en botones
+      principales ni en áreas grandes.
+   4. ESTADOS: verde = dinero que suma / avance; rojo = descuentos y
+      acciones destructivas. Son semánticos, no decorativos.
+   5. NEUTROS: grises fríos (con un toque del azul SIMAP) para bordes,
+      fondos y textos secundarios.
+   ========================================================================== */
+:root{
+  /* ---- Identidad SIMAP ---- */
+  --simap-azul:      #0070C2;   /* azul del logo: marca y acción principal */
+  --simap-negro:     #111418;   /* texto principal y "SIMAP" del logo     */
+  --simap-blanco:    #FFFFFF;
+
+  /* ---- Azul SIMAP (escala) ---- */
+  --azul-25:  #F3F8FD;
+  --azul-50:  #E6F1FA;
+  --azul-100: #CCE2F5;
+  --azul-200: #B9D6F0;
+  --azul-300: #7CC0FF;   /* azul claro sobre fondos noche */
+  --azul-500: #0070C2;
+  --azul-600: #005A9C;
+  --azul-700: #004F8A;
+  --azul-900: #0A2540;
+
+  /* ---- Noche (fondos oscuros con matiz azul) ---- */
+  --noche-950: #0D1117;  /* base más oscura */
+  --noche-900: #101823;
+  --noche-800: #13253A;
+  --noche-700: #1B2A3D;
+  --noche-600: #0B2540;  /* resplandor azul profundo */
+  --noche-texto: #CFD8E3;
+  --noche-texto-suave: #A9B6C5;
+
+  /* ---- Complementario: naranja (opuesto del azul SIMAP) ---- */
+  --comp-50:  #FFF4EA;
+  --comp-100: #FFE4CC;
+  --comp-200: #F6CFA6;
+  --comp-400: #F0964A;
+  --comp-500: #E0761A;   /* acento complementario principal */
+  --comp-600: #B85A0C;
+  --comp-800: #7A3E06;
+
+  /* ---- Plata: detalles del menú lateral (sobre fondos noche) ---- */
+  --plata-100: #F4F6F8;   /* destello */
+  --plata-200: #DDE2E8;
+  --plata-300: #C3CAD3;   /* plata principal */
+  --plata-400: #A4AEBA;
+  --plata-500: #8794A3;
+  --plata-600: #66717F;
+  --plata-brillo: linear-gradient(180deg, var(--plata-100) 0%, var(--plata-300) 45%, var(--plata-500) 100%);
+  --plata-destello: linear-gradient(105deg, transparent 30%, rgba(244,246,248,.10) 44%, rgba(244,246,248,.32) 50%, rgba(244,246,248,.10) 56%, transparent 70%);
+
+  /* ---- Neutros fríos ---- */
+  --n-0:   #FFFFFF;
+  --n-25:  #FAFBFD;
+  --n-50:  #F4F7FA;
+  --n-75:  #EEF2F7;
+  --n-100: #E3E8EF;
+  --n-200: #CFD8E3;
+  --n-300: #A9B6C5;
+  --n-400: #8A95A3;
+  --n-500: #6B7684;
+  --n-700: #3B434D;
+  --n-800: #1C232C;
+  --n-900: #111418;
+
+  /* ---- Estados ---- */
+  --exito-25:  #F2FAF5;
+  --exito-50:  #E5F6EC;
+  --exito-100: #BFE5CF;
+  --exito-500: #1F9A55;
+  --exito-700: #1B7F3B;
+  --peligro-25:  #FFF7F7;
+  --peligro-50:  #FDEDED;
+  --peligro-100: #F9D4D4;
+  --peligro-200: #F3C4C4;
+  --peligro-500: #D32F2F;
+  --peligro-600: #C62828;
+  --peligro-700: #B3261E;
+
+  /* ---- Alias usados por las pantallas ---- */
+  --azul: var(--azul-500);
+  --azul-osc: var(--azul-600);
+  --tinta: var(--simap-negro);
+  --gris: var(--n-500);
+  --borde: var(--n-100);
+  --fondo-osc: var(--noche-950);
+  --fondo-app: var(--n-75);
+
+  /* Fondo "noche" compartido por el login y el menú lateral */
+  --fondo-noche:
+    radial-gradient(ellipse at 30% 20%, var(--noche-700) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 90%, var(--noche-600) 0%, transparent 55%),
+    var(--noche-950);
+}

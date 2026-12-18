@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo SIMAP · Sistema de Nómina</title>
+<link rel="stylesheet" href="css/paleta.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--n-0)}
+
+  /* ---------- Login ---------- */
+  .login{display:grid;grid-template-columns:52% 48%;min-height:100vh}
+  .panel{position:relative;overflow:hidden;background:
+      radial-gradient(ellipse at 30% 20%, var(--noche-700) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, var(--noche-600) 0%, transparent 55%),
+      var(--fondo-osc);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--n-0)}
+  .panel .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.55}
+  .panel .skyline path{fill:none;stroke:var(--n-400);stroke-width:1.4;stroke-dasharray:3200;stroke-dashoffset:3200;animation:trazo 4.5s ease-out forwards}
+  .panel .skyline path.b{stroke:var(--azul);stroke-width:1.2;opacity:.8;animation-delay:.6s}
+  @keyframes trazo{to{stroke-dashoffset:0}}
+  .panel .grid{position:absolute;inset:0;background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .marca{position:relative;text-align:center;z-index:1}
+  .marca img{width:min(300px,60%);height:auto;display:block;margin:0 auto}
+  .marca p{margin-top:28px;font-size:13px;letter-spacing:.28em;color:var(--n-200);font-weight:500}
+  .marca .linea{width:40px;height:2px;background:var(--azul);margin:18px auto 0}
+
+  .formulario{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+  .caja{width:100%;max-width:300px}
+  .caja .logo{width:170px;height:auto;display:block;margin-bottom:30px}
+  label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--n-700);margin-bottom:8px}
+  .campo{position:relative;margin-bottom:22px}
+  input{width:100%;height:48px;border:1px solid var(--borde);border-radius:8px;padding:0 14px;font:inherit;font-size:14px;color:var(--tinta);background:var(--n-0);transition:border-color .15s, box-shadow .15s}
+  input::placeholder{color:var(--n-300)}
+  input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,112,194,.15)}
+  .campo.pass input{padding-right:44px}
+  .envoltura{position:relative}
+  .ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:var(--n-500);cursor:pointer;border-radius:6px;display:grid;place-items:center}
+  .ojo:hover{color:var(--tinta);background:var(--n-50)}
+  .ojo:focus-visible{outline:2px solid var(--azul)}
+  .btn{width:100%;height:50px;border:0;border-radius:8px;background:var(--azul);color:var(--n-0);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s, transform .05s}
+  .btn:hover{background:var(--azul-osc)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.7;cursor:wait}
+  .error{min-height:20px;margin-top:14px;font-size:13px;color:var(--peligro-600);text-align:center}
+  .pie{margin-top:36px;font-size:11px;color:var(--n-300);text-align:center}
+
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--azul);color:var(--n-0);display:grid;place-items:center;font-weight:600;font-size:14px}
+
+  .enlaces{display:flex;justify-content:space-between;margin-top:18px;font-size:12.5px}
+  .enlace{background:none;border:0;color:var(--azul);font:inherit;cursor:pointer;padding:2px 0}
+  .enlace:hover{text-decoration:underline}
+  .titulo-caja{font-size:18px;font-weight:700;margin-bottom:6px}
+  .nota{font-size:12.5px;color:var(--gris);line-height:1.5;margin-bottom:22px}
+  .ayuda{font-size:11.5px;color:var(--gris);margin-top:6px}
+  .oculto{display:none !important}
+  .acciones{display:flex;gap:8px;align-items:center}
+  .sello{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 12px;background:var(--azul-50);color:var(--azul-700);border-radius:8px;font-size:13px;font-weight:500}
+
+  /* ---------- Ventanas ---------- */
+  .velo{position:fixed;inset:0;background:rgba(13,17,23,.55);display:grid;place-items:center;padding:20px;z-index:10}
+  .ventana{background:var(--n-0);border-radius:14px;max-width:460px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .ventana h2{font-size:19px;margin-bottom:8px}
+  .ventana .btn{height:46px}
+  .clave-rec{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;letter-spacing:.04em;text-align:center;background:var(--n-50);border:1px solid var(--borde);border-radius:10px;padding:16px;margin:16px 0 12px;line-height:1.7;word-spacing:.2em;white-space:pre-wrap;user-select:all}
+  .fila{display:flex;gap:8px;margin-bottom:16px}
+  .sec{flex:1;height:40px;border:1px solid var(--borde);background:var(--n-0);border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+  .sec:hover{background:var(--n-50)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;letter-spacing:0;color:var(--tinta);line-height:1.45;margin-bottom:18px;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:1px;flex:none}
+  .aviso{background:var(--comp-50);border:1px solid var(--comp-200);color:var(--comp-800);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+
+  @media (max-width:820px){
+    .login{grid-template-columns:1fr}
+    .panel{min-height:200px}
+    .panel .marca p{margin-top:16px}
+    .caja .logo{display:none}
+    .usuario .nom{display:none}
+    .barra{padding:0 14px}
+    .acciones .txt{display:none}
+  }
+</style>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ======== PANTALLA DE INICIO DE SESIÓN ======== -->
+<main class="login" id="login">
+  <section class="panel" aria-hidden="true">
+    <div class="grid"></div>
+    <svg class="skyline" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 330 H70 V300 H95 V250 H125 V300 H170 V170 H240 V260 H300 V200 H380 V280 H430 V230 H500 V190 H520 V240 H590 V150 H640 V280 H700 V320 H760 V330 H820 V120 H900 V300 H960 V340 H1000"/>
+      <path class="b" d="M0 370 H40 V350 H120 V310 H150 V350 H260 V320 H330 V355 H460 V300 H490 V345 H620 V325 H680 V360 H860 V335 H930 V365 H1000"/>
+    </svg>
+    <div class="marca">
+      <img src="assets/simap-logo-white.png" alt="Grupo SIMAP">
+      <p>SISTEMA DE NÓMINA</p>
+      <div class="linea"></div>
+    </div>
+  </section>
+
+  <section class="formulario">
+    <!-- Entrar -->
+    <form class="caja" id="formLogin" novalidate>
+      <img class="logo" src="assets/simap-logo.png" alt="Grupo SIMAP">
+      <div class="campo">
+        <label for="email">EMAIL</label>
+        <input id="email" type="email" placeholder="tu@email.com" autocomplete="username">
+      </div>
+      <div class="campo pass">
+        <label for="clave">CONTRASEÑA</label>
+        <div class="envoltura">
+          <input id="clave" type="password" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="ojo" data-para="clave" aria-label="Mostrar contraseña" title="Mostrar contraseña"></button>
+        </div>
+      </div>
+      <button class="btn" id="btnEntrar" type="submit">Iniciar Sesión</button>
+      <p class="error" id="error" role="alert"></p>
+      <div class="enlaces">
+        <button type="button" class="enlace" id="irRecuperar">¿Olvidaste tu contraseña?</button>
+        <button type="button" class="enlace" id="irRestaurar">Restaurar respaldo</button>
+      </div>
+      <input type="file" id="archivoRespaldo" accept=".simap,.json,application/json" class="oculto">
+      <p class="pie">© <span id="anio"></span> Grupo SIMAP</p>
+    </form>
+
+    <!-- Recuperar con la clave de recuperación -->
+    <form class="caja oculto" id="formRecuperar" novalidate>
+      <p class="titulo-caja">Recuperar acceso</p>
+      <p class="nota">Escribe la clave de recuperación que guardaste y elige una contraseña nueva.</p>
+      <div class="campo">
+        <label for="recEmail">EMAIL</label>
+        <input id="recEmail" type="email" placeholder="tu@email.com" autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="recClave">CLAVE DE RECUPERACIÓN</label>
+        <input id="recClave" type="text" placeholder="XXXX-XXXX-XXXX-…" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase">
+      </div>
+      <div class="campo pass">
+        <label for="recNueva">CONTRASEÑA NUEVA</label>
+        <div class="envoltura">
+          <input id="recNueva" type="password" autocomplete="new-password">
+          <button type="button" class="ojo" data-para="recNueva" aria-label="Mostrar contraseña" title="Mostrar contraseña"></button>
+        </div>
+        <p class="ayuda">Mínimo 12 caracteres.</p>
+      </div>
+      <button class="btn" id="btnRecuperar" type="submit">Recuperar acceso</button>
+      <p class="error" id="errorRec" role="alert"></p>
+      <div class="enlaces"><button type="button" class="enlace" id="volverLogin">← Volver</button></div>
+    </form>
+  </section>
+</main>
+
+<!-- ======== SISTEMA (después de entrar) ======== -->
+<div class="app" id="app">
+  <aside class="lateral" aria-label="Menú principal">
+    <div class="lat-logo">
+      <img src="assets/simap-logo-white.png" alt="Grupo SIMAP">
+      <button id="colapsar" title="Contraer menú" aria-label="Contraer menú"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    </div>
+    <label class="buscar-lat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="buscarMenu" placeholder="Buscar..." aria-label="Buscar en el menú"><kbd>Ctrl+K</kbd></label>
+    <nav class="menu-lat" id="menuLateral"></nav>
+  </aside>
+
+  <div class="principal">
+    <div class="superior">
+      <button class="abrir-menu" id="abrirMenu" aria-label="Abrir menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div class="pildora"><small>SISTEMA</small><span>Grupo SIMAP</span></div>
+      <div class="cuenta-u desplegable">
+        <button id="btnCuenta" aria-haspopup="true" aria-expanded="false">
+          <div class="avatar" id="uIniciales"></div>
+          <div class="nom-u"><b id="uNombre"></b><span id="uCargo"></span></div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="panel-perfil oculto" id="menuCuenta" role="dialog" aria-label="Mi perfil">
+          <div class="tarjeta-firma">
+            <img src="assets/simap-logo.png" alt="Grupo SIMAP" class="tf-logo">
+            <div class="tf-sep"></div>
+            <div class="tf-datos">
+              <b id="pNombre"></b>
+              <span id="pProfesion"></span>
+              <span class="tf-cargo" id="pCargo"></span>
+              <span id="pTelFila">Tel.: <span id="pTel"></span></span>
+              <span>e: <span id="pEmail"></span></span>
+            </div>
+          </div>
+          <div class="pp-firma">
+            <p class="pp-et">FIRMA DIGITAL</p>
+            <div class="pp-firma-caja" id="pFirma"></div>
+          </div>
+          <div class="pp-acciones">
+            <button class="btn-pri" id="btnEditarPerfil">Editar mis datos</button>
+            <button class="btn-sec" id="btnCambiar">Cambiar contraseña</button>
+            <button class="btn-sec" id="btnRespaldo">Descargar respaldo</button>
+            <button class="btn-sec salida" id="btnSalir">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main class="vista" id="vista"></main>
+  </div>
+</div>
+
+<!-- ======== Ventana: clave de recuperación (primera vez) ======== -->
+<div class="velo oculto" id="vRecuperacion" role="dialog" aria-modal="true" aria-labelledby="tRec">
+  <div class="ventana">
+    <h2 id="tRec">Guarda tu clave de recuperación</h2>
+    <p class="nota" style="margin-bottom:0">Es la única forma de entrar si se olvida la contraseña. Nadie más puede recuperarla, ni siquiera quien hizo el sistema.</p>
+    <div class="clave-rec" id="claveRec"></div>
+    <div class="fila">
+      <button type="button" class="sec" id="copiarRec">Copiar</button>
+      <button type="button" class="sec" id="bajarRec">Descargar archivo</button>
+      <button type="button" class="sec" id="imprimirRec">Imprimir</button>
+    </div>
+    <div class="aviso" style="margin-bottom:16px">Guárdala fuera de esta computadora: impresa, en una caja fuerte o en un gestor de contraseñas.</div>
+    <label class="check"><input type="checkbox" id="okRec"> Ya guardé la clave de recuperación en un lugar seguro.</label>
+    <button class="btn" id="btnOkRec" disabled>Continuar</button>
+  </div>
+</div>
+
+<!-- ======== Ventana: cambiar contraseña ======== -->
+<div class="velo oculto" id="vCambiar" role="dialog" aria-modal="true" aria-labelledby="tCam">
+  <form class="ventana" id="formCambiar" novalidate>
+    <h2 id="tCam">Cambiar contraseña</h2>
+    <p class="nota">Usa tres o cuatro palabras sin relación y un número, por ejemplo <i>Plomada-Viga-Cemento-47</i>.</p>
+    <div class="campo pass">
+      <label for="camActual">CONTRASEÑA ACTUAL</label>
+      <div class="envoltura"><input id="camActual" type="password" autocomplete="current-password">
+        <button type="button" class="ojo" data-para="camActual" aria-label="Mostrar contraseña" title="Mostrar contraseña"></button></div>
+    </div>
+    <div class="campo pass">
+      <label for="camNueva">CONTRASEÑA NUEVA</label>
+      <div class="envoltura"><input id="camNueva" type="password" autocomplete="new-password">
+        <button type="button" class="ojo" data-para="camNueva" aria-label="Mostrar contraseña" title="Mostrar contraseña"></button></div>
+      <p class="ayuda">Mínimo 12 caracteres.</p>
+    </div>
+    <div class="campo">
+      <label for="camRepite">REPITE LA CONTRASEÑA NUEVA</label>
+      <input id="camRepite" type="password" autocomplete="new-password">
+    </div>
+    <div class="fila" style="margin-bottom:0">
+      <button type="button" class="sec" id="cancelarCambio" style="height:46px">Cancelar</button>
+      <button class="btn" id="btnGuardarClave" type="submit" style="flex:1">Guardar</button>
+    </div>
+    <p class="error" id="errorCam" role="alert"></p>
+  </form>
+</div>
+
+<script src="js/boveda.js"></script>
+<script src="js/boveda-inicial.js"></script>
+<script src="js/casa.js"></script>
+<script src="js/nomina.js"></script>
+<script src="js/app.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MIN_CLAVE = 12;
+const MINUTOS_BLOQUEO = 15;
+$("anio").textContent = new Date().getFullYear();
+
+if(!window.crypto?.subtle){
+  $("error").textContent = "Este navegador no permite el cifrado. Usa Chrome, Edge, Firefox o Safari actualizados.";
+  $("btnEntrar").disabled = true;
+}
+Boveda.cargar(BOVEDA_INICIAL);
+
+/* ---------- Ojos para mostrar / ocultar ---------- */
+const OJO_ABIERTO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OJO_CERRADO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+document.querySelectorAll(".ojo").forEach(b => {
+  b.innerHTML = OJO_CERRADO;
+  b.addEventListener("click", () => {
+    const inp = $(b.dataset.para), oculto = inp.type === "password";
+    inp.type = oculto ? "text" : "password";
+    b.innerHTML = oculto ? OJO_ABIERTO : OJO_CERRADO;
+    const t = oculto ? "Ocultar contraseña" : "Mostrar contraseña";
+    b.setAttribute("aria-label", t); b.title = t;
+  });
+});
+
+function ocupado(btn, si, texto){ btn.disabled = si; if(texto) btn.textContent = texto; }
+
+/* ---------- Pantallas ---------- */
+function mostrarApp(u){
+  $("login").style.display = "none";
+  $("app").style.display = "block";
+  $("uNombre").textContent = u.nombre;
+  $("uCargo").textContent = u.cargo;
+  $("uIniciales").textContent = u.nombre.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("");
+  document.title = "Cubicaciones · Grupo SIMAP";
+  $("clave").value = "";
+  App.iniciar().then(() => { if(!Boveda.tieneRecuperacion()) pedirRecuperacion(); })
+    .catch(() => mostrarLogin("No se pudieron abrir los datos. Intenta de nuevo."));
+  reiniciarBloqueo();
+}
+function mostrarLogin(msg){
+  App.cerrar();
+  Boveda.cerrar();
+  document.querySelectorAll(".velo:not([id])").forEach(v => v.remove());
+  $("menuCuenta").classList.add("oculto");
+  document.body.classList.remove("lat-movil");
+  document.querySelectorAll(".velo").forEach(v => v.classList.add("oculto"));
+  $("app").style.display = "none";
+  $("login").style.display = "";
+  $("formRecuperar").classList.add("oculto");
+  $("formLogin").classList.remove("oculto");
+  $("clave").value = "";
+  $("error").textContent = msg || "";
+  document.title = "Grupo SIMAP · Sistema de Nómina";
+}
+
+/* ---------- Entrar ---------- */
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value, clave = $("clave").value;
+  $("error").textContent = "";
+  if(!email.trim() || !clave){ $("error").textContent = "Escribe tu email y tu contraseña."; return; }
+  ocupado($("btnEntrar"), true, "Verificando…");
+  try{ mostrarApp(await Boveda.abrir(email, clave)); }
+  catch{ $("error").textContent = "Email o contraseña incorrectos."; }
+  finally{ ocupado($("btnEntrar"), false, "Iniciar Sesión"); }
+});
+
+/* ---------- Recuperar acceso ---------- */
+$("irRecuperar").addEventListener("click", () => {
+  $("formLogin").classList.add("oculto"); $("formRecuperar").classList.remove("oculto");
+  $("recEmail").value = $("email").value; $("errorRec").textContent = ""; $("recClave").focus();
+});
+$("volverLogin").addEventListener("click", () => mostrarLogin());
+$("formRecuperar").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("errorRec"); err.textContent = "";
+  const nueva = $("recNueva").value;
+  if(!$("recEmail").value.trim() || !$("recClave").value.trim()){ err.textContent = "Completa el email y la clave de recuperación."; return; }
+  if(nueva.length < MIN_CLAVE){ err.textContent = `La contraseña nueva debe tener al menos ${MIN_CLAVE} caracteres.`; return; }
+  ocupado($("btnRecuperar"), true, "Verificando…");
+  try{
+    const u = await Boveda.abrirConRecuperacion($("recEmail").value, $("recClave").value, nueva);
+    $("recClave").value = ""; $("recNueva").value = "";
+    mostrarApp(u);
+  }catch{ err.textContent = "El email o la clave de recuperación no son correctos."; }
+  finally{ ocupado($("btnRecuperar"), false, "Recuperar acceso"); }
+});
+
+/* ---------- Clave de recuperación (primera vez) ---------- */
+let recPendiente = null;
+async function pedirRecuperacion(){
+  recPendiente = await Boveda.crearRecuperacion();
+  $("claveRec").textContent = recPendiente.clave.split("-").map((g,i)=>g+(i===3?"\n":"  ")).join("").trim();
+  $("okRec").checked = false; $("btnOkRec").disabled = true;
+  $("vRecuperacion").classList.remove("oculto");
+}
+const textoRec = () => `GRUPO SIMAP · SISTEMA DE NÓMINA\nClave de recuperación\n\n${recPendiente.clave}\n\nGenerada: ${new Date().toLocaleString("es-DO")}\nGuárdala en un lugar seguro. Sirve para entrar si se olvida la contraseña.\n`;
+$("copiarRec").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(recPendiente.clave); $("copiarRec").textContent = "¡Copiada!"; }
+  catch{ $("copiarRec").textContent = "Selecciónala y copia"; }
+  setTimeout(() => $("copiarRec").textContent = "Copiar", 2000);
+});
+$("bajarRec").addEventListener("click", () => descargar("clave-recuperacion-simap.txt", textoRec(), "text/plain"));
+$("imprimirRec").addEventListener("click", () => {
+  const w = window.open("", "_blank");
+  if(!w) return;
+  w.document.write(`<pre style="font:16px/1.6 Menlo,Consolas,monospace;padding:40px">${textoRec()}</pre>`);
+  w.document.close(); w.print();
+});
+$("okRec").addEventListener("change", e => $("btnOkRec").disabled = !e.target.checked);
+$("btnOkRec").addEventListener("click", async () => {
+  ocupado($("btnOkRec"), true, "Guardando…");
+  await recPendiente.confirmar(); recPendiente = null;
+  $("vRecuperacion").classList.add("oculto");
+  ocupado($("btnOkRec"), false, "Continuar");
+});
+
+/* ---------- Cambiar contraseña ---------- */
+/* ---------- Menú de la cuenta ---------- */
+$("btnCuenta").addEventListener("click", () => {
+  const m = $("menuCuenta"); m.classList.toggle("oculto");
+  $("btnCuenta").setAttribute("aria-expanded", !m.classList.contains("oculto"));
+});
+document.addEventListener("click", e => { if(!e.target.closest(".cuenta-u")) $("menuCuenta").classList.add("oculto"); });
+$("menuCuenta").addEventListener("click", e => { if(e.target.closest("button")) $("menuCuenta").classList.add("oculto"); });
+$("btnEditarPerfil").addEventListener("click", () => App.editarPerfil());
+
+$("btnCambiar").addEventListener("click", () => {
+  ["camActual","camNueva","camRepite"].forEach(id => $(id).value = "");
+  $("errorCam").textContent = "";
+  $("vCambiar").classList.remove("oculto"); $("camActual").focus();
+});
+$("cancelarCambio").addEventListener("click", () => $("vCambiar").classList.add("oculto"));
+$("formCambiar").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("errorCam"); err.style.color = ""; err.textContent = "";
+  const a = $("camActual").value, n = $("camNueva").value, r = $("camRepite").value;
+  if(n.length < MIN_CLAVE){ err.textContent = `La contraseña nueva debe tener al menos ${MIN_CLAVE} caracteres.`; return; }
+  if(n !== r){ err.textContent = "Las contraseñas nuevas no coinciden."; return; }
+  if(n === a){ err.textContent = "La contraseña nueva debe ser distinta de la actual."; return; }
+  ocupado($("btnGuardarClave"), true, "Guardando…");
+  try{
+    await Boveda.cambiarContrasena(a, n);
+    err.style.color = "var(--exito-700)"; err.textContent = "Contraseña cambiada.";
+    setTimeout(() => $("vCambiar").classList.add("oculto"), 1200);
+  }catch{ err.textContent = "La contraseña actual no es correcta."; }
+  finally{ ocupado($("btnGuardarClave"), false, "Guardar"); }
+});
+
+/* ---------- Respaldo ---------- */
+function descargar(nombre, texto, tipo){
+  const url = URL.createObjectURL(new Blob([texto], {type:tipo}));
+  const a = Object.assign(document.createElement("a"), {href:url, download:nombre});
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$("btnRespaldo").addEventListener("click", () => {
+  const f = new Date().toISOString().slice(0,10);
+  descargar(`respaldo-nomina-simap-${f}.simap`, Boveda.exportar(), "application/json");
+});
+$("irRestaurar").addEventListener("click", () => $("archivoRespaldo").click());
+$("archivoRespaldo").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if(!f) return;
+  if(!confirm("Esto reemplaza los datos guardados en esta computadora por los del respaldo. ¿Continuar?")) return;
+  try{
+    Boveda.importar(await f.text());
+    mostrarLogin(); $("error").style.color = "var(--exito-700)";
+    $("error").textContent = "Respaldo restaurado. Entra con tu contraseña.";
+    setTimeout(() => $("error").style.color = "", 4000);
+  }catch{ $("error").textContent = "Ese archivo no es un respaldo válido de SIMAP."; }
+});
+
+/* ---------- Cierre automático por inactividad ---------- */
+let temporizador;
+function reiniciarBloqueo(){
+  clearTimeout(temporizador);
+  if(Boveda.abierta()) temporizador = setTimeout(
+    () => mostrarLogin(`Sesión cerrada tras ${MINUTOS_BLOQUEO} minutos sin actividad.`), MINUTOS_BLOQUEO*60*1000);
+}
+["click","keydown","mousemove","touchstart"].forEach(ev => document.addEventListener(ev, reiniciarBloqueo, {passive:true}));
+
+$("btnSalir").addEventListener("click", () => mostrarLogin());
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paleta de colores · Grupo SIMAP</title>
+<link rel="stylesheet" href="css/paleta.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--n-50);color:var(--tinta)}
+  header{background:var(--fondo-noche);color:#fff;padding:48px 56px 40px;position:relative;overflow:hidden}
+  header img{width:220px;display:block;margin-bottom:22px}
+  header h1{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  header p{color:var(--noche-texto);margin-top:8px;max-width:760px;line-height:1.55}
+  header .linea{width:44px;height:3px;background:var(--azul);margin-top:20px;border-radius:2px}
+  main{max-width:1180px;margin:0 auto;padding:36px 32px 64px}
+  section{margin-bottom:40px}
+  h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+  h2 span{font-size:11px;font-weight:600;letter-spacing:.08em;padding:4px 8px;border-radius:5px}
+  .rol{font-size:13.5px;color:var(--gris);margin:6px 0 16px;max-width:820px;line-height:1.5}
+  .fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+  .muestra{background:#fff;border:1px solid var(--n-100);border-radius:10px;overflow:hidden}
+  .color{height:78px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:600}
+  .datos{padding:9px 10px 11px;font-size:11.5px;line-height:1.45}
+  .datos b{display:block;font-size:12px}
+  .datos code{font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--gris)}
+  .grande .color{height:120px;font-size:13px}
+  .reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .regla{background:#fff;border:1px solid var(--n-100);border-radius:12px;padding:18px 18px 16px}
+  .regla h3{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .regla p{font-size:13px;color:var(--n-700);line-height:1.5}
+  .punto{width:10px;height:10px;border-radius:50%;flex:none}
+  .rueda{display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:#fff;border:1px solid var(--n-100);border-radius:12px;padding:22px}
+  .rueda p{font-size:13.5px;line-height:1.6;color:var(--n-700);max-width:560px}
+  .ejemplos{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--n-100);border-radius:12px;padding:22px}
+  .btn{height:40px;padding:0 18px;border-radius:8px;border:0;font:inherit;font-weight:600;font-size:13.5px;background:var(--azul);color:#fff}
+  .btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--n-100);font-weight:500}
+  .ins{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:5px}
+  .menu-demo{width:220px;border-radius:10px;padding:12px;background:var(--fondo-noche);color:var(--noche-texto-suave);font-size:13px}
+  .menu-demo div{padding:8px 10px;border-radius:7px}
+  .menu-demo .act{background:rgba(0,112,194,.26);color:var(--plata-100);box-shadow:inset 3px 0 0 var(--plata-300);font-weight:600}
+  .pild{display:inline-flex;align-items:center;gap:8px;background:var(--noche-950);color:#fff;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:600}
+  .pild small{font-size:9.5px;letter-spacing:.2em;color:var(--n-400);padding-right:8px;border-right:1px solid var(--n-700)}
+  .pild i{width:6px;height:6px;border-radius:50%;background:var(--comp-500)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/simap-logo-white.png" alt="Grupo SIMAP">
+  <h1>Paleta de colores del sistema</h1>
+  <p>Azul, blanco y negro SIMAP son la identidad. Los fondos oscuros usan la familia “noche”. El naranja complementario aparece solo en detalles pequeños que no llevan azul.</p>
+  <div class="linea"></div>
+</header>
+<main>
+  <section>
+    <h2>Reglas de uso</h2>
+    <p class="rol">Estas reglas aplican a todas las pantallas del sistema, hoy y en lo que se construya después.</p>
+    <div class="reglas">
+      <div class="regla"><h3><i class="punto" style="background:var(--azul)"></i>1. Identidad</h3><p>Azul SIMAP para marca, botones principales, selección, enlaces y foco. Blanco para superficies. Negro SIMAP para el texto.</p></div>
+      <div class="regla"><h3><i class="punto" style="background:var(--noche-800)"></i>2. Noche</h3><p>Login y menú lateral usan el mismo degradado noche: negros con matiz azul. Nunca grises planos.</p></div>
+      <div class="regla"><h3><i class="punto" style="background:var(--comp-500)"></i>3. Complementario</h3><p>Naranja solo en detalles pequeños sin azul: punto de estado, insignia “Borrador”, avisos, inicio de sección. Nunca en botones ni áreas grandes.</p></div>
+      <div class="regla"><h3><i class="punto" style="background:var(--exito-500)"></i>4. Estados</h3><p>Verde = avance y dinero que suma. Rojo = descuentos y acciones que borran. Su uso es por significado, no por decoración.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por qué naranja: colores complementarios</h2>
+    <div class="rueda">
+      <svg width="150" height="150" viewBox="-80 -80 160 160" aria-label="Círculo cromático con azul y naranja opuestos">
+                <g id="aro"></g>
+        <circle r="36" fill="#fff"/>
+        <line x1="-48.5" y1="-23.7" x2="48.5" y2="23.7" stroke="var(--n-300)" stroke-dasharray="3 3"/>
+        <circle cx="48.5" cy="23.7" r="9" fill="var(--azul)" stroke="#fff" stroke-width="3"/>
+        <circle cx="-48.5" cy="-23.7" r="9" fill="var(--comp-500)" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <p>El azul del logo (<b>#0070C2</b>) está en el tono <b>206°</b> del círculo cromático. El color directamente opuesto, a 180°, es el naranja (tono <b>26°</b>). Los complementarios producen el máximo contraste, por eso un toque pequeño de naranja hace resaltar un detalle sin competir con el azul, que sigue siendo la marca.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Identidad SIMAP <span style="background:var(--azul-50);color:var(--azul)">BASE</span></h2>
+    <p class="rol">Los tres colores del logo.</p>
+    <div class="fila grande" id="identidad"></div>
+  </section>
+  <section><h2>Azul SIMAP</h2><p class="rol">Escala del azul del logo: fondos suaves (25–200), marca y acción (500), estados presionados y texto sobre azul claro (600–700), azul claro sobre fondos noche (300).</p><div class="fila" id="azul"></div></section>
+  <section><h2>Noche</h2><p class="rol">Fondos oscuros del login y del menú lateral. Siempre combinados en el degradado “fondo noche”.</p><div class="fila" id="noche"></div></section>
+  <section><h2>Plata <span style="background:var(--n-100);color:var(--plata-600)">MENÚ LATERAL</span></h2><p class="rol">Detalles del menú lateral sobre fondo noche: íconos, marcador activo con parpadeo, destello sobre la sección, líneas y silueta.</p><div class="fila" id="plata"></div></section>
+  <section><h2>Complementario <span style="background:var(--comp-50);color:var(--comp-600)">SOLO DETALLES</span></h2><p class="rol">Naranja opuesto al azul. Marcadores, puntos de estado, insignias de borrador y avisos.</p><div class="fila" id="comp"></div></section>
+  <section><h2>Neutros fríos</h2><p class="rol">Bordes, fondos de tablas y textos secundarios. Llevan un leve matiz del azul SIMAP para que todo se sienta de la misma familia.</p><div class="fila" id="neutros"></div></section>
+  <section><h2>Estados</h2><p class="rol">Verde para avance y montos a pagar; rojo para descuentos, errores y borrar.</p><div class="fila" id="estados"></div></section>
+
+  <section>
+    <h2>Así se combinan</h2>
+    <div class="ejemplos">
+      <div class="menu-demo"><div>Catálogo Precios</div><div class="act">Cubicaciones</div><div>Config SIMAP</div></div>
+      <button class="btn">+ Nueva Cubicación</button>
+      <button class="btn sec">Papelera</button>
+      <span class="ins" style="background:var(--comp-50);color:var(--comp-600);box-shadow:inset 0 0 0 1px var(--comp-100)">BORRADOR</span>
+      <span class="ins" style="background:var(--azul-50);color:var(--azul-600)">PROCESADA</span>
+      <span class="ins" style="background:var(--exito-50);color:var(--exito-700);font-size:12.5px">Avance Actual: 26,000.00</span>
+      <span class="pild"><small>SISTEMA</small><i></i>Grupo SIMAP</span>
+    </div>
+  </section>
+</main>
+<script>
+const grupos = {
+  identidad:[["--simap-azul","Azul SIMAP","Marca, acción principal"],["--simap-negro","Negro SIMAP","Texto principal"],["--simap-blanco","Blanco SIMAP","Superficies"]],
+  azul:["25","50","100","200","300","500","600","700","900"].map(n => ["--azul-"+n, "Azul "+n]),
+  noche:[["--noche-950","Noche 950","Base"],["--noche-900","Noche 900"],["--noche-800","Noche 800"],["--noche-700","Noche 700","Brillo superior"],["--noche-600","Noche 600","Brillo azul"],["--noche-texto","Texto noche"],["--noche-texto-suave","Texto noche suave"]],
+  plata:["100","200","300","400","500","600"].map(n => ["--plata-"+n, "Plata "+n, n === "300" ? "Plata principal" : ""]),
+  comp:["50","100","200","400","500","600","800"].map(n => ["--comp-"+n, "Complementario "+n, n === "500" ? "Acento principal" : ""]),
+  neutros:["0","25","50","75","100","200","300","400","500","700","800","900"].map(n => ["--n-"+n, "Neutro "+n]),
+  estados:[["--exito-50","Éxito 50"],["--exito-100","Éxito 100"],["--exito-500","Éxito 500"],["--exito-700","Éxito 700"],["--peligro-50","Peligro 50"],["--peligro-200","Peligro 200"],["--peligro-500","Peligro 500"],["--peligro-700","Peligro 700"]]
+};
+const css = getComputedStyle(document.documentElement);
+const lum = hex => { const v = parseInt(hex.slice(1), 16); return (0.299*(v>>16) + 0.587*(v>>8&255) + 0.114*(v&255)) / 255; };
+for(const [id, lista] of Object.entries(grupos)){
+  document.getElementById(id).innerHTML = lista.map(([v, nom, uso]) => {
+    const hex = css.getPropertyValue(v).trim().toUpperCase();
+    return `<div class="muestra"><div class="color" style="background:var(${v});color:${lum(hex) > .6 ? "var(--n-500)" : "#fff"};${hex === "#FFFFFF" ? "border-bottom:1px solid var(--n-100)" : ""}">${hex}</div>
+      <div class="datos"><b>${nom}</b><code>var(${v})</code>${uso ? `<br>${uso}` : ""}</div></div>`;
+  }).join("");
+}
+/* aro del círculo cromático */
+document.getElementById("aro").innerHTML = Array.from({length:36}, (_, i) => {
+  const a1 = (i*10 - 90) * Math.PI/180, a2 = ((i+1)*10 - 90) * Math.PI/180, R = 72, r = 40;
+  const p = (a, rad) => `${(rad*Math.cos(a)).toFixed(2)} ${(rad*Math.sin(a)).toFixed(2)}`;
+  return `<path d="M${p(a1,r)} L${p(a1,R)} A${R} ${R} 0 0 1 ${p(a2,R)} L${p(a2,r)} A${r} ${r} 0 0 0 ${p(a1,r)}Z" fill="hsl(${(i*10+90)%360} 75% 52%)"/>`;
+}).join("");
+</script>
+</body>
+</html>
