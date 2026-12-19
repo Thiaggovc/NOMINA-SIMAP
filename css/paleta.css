@@ -51,12 +51,10 @@
   --comp-600: #B85A0C;
   --comp-800: #7A3E06;
 
-  /* ---- Vidrio líquido: bienvenida del Director General (sobre fondos noche) ---- */
-  --vidrio-fondo:  rgba(255,255,255,.07);
-  --vidrio-borde:  rgba(255,255,255,.22);
-  --vidrio-brillo: rgba(255,255,255,.60);
-  --vidrio-sombra: rgba(3,10,20,.55);
-  --vidrio-reflejo: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.08) 45%, rgba(255,255,255,.38) 50%, rgba(255,255,255,.08) 55%, transparent 65%);
+  /* ---- Plano: bienvenida del Director General (sobre fondos noche) ---- */
+  --plano-linea:   rgba(0,112,194,.16);   /* cuadrícula de plano */
+  --plano-linea-2: rgba(0,112,194,.07);
+  --plano-texto:   linear-gradient(180deg, var(--plata-100) 0%, var(--plata-200) 55%, var(--plata-400) 100%);
 
   /* ---- Plata: detalles del menú lateral (sobre fondos noche) ---- */
   --plata-100: #F4F6F8;   /* destello */
