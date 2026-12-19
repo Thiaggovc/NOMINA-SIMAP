@@ -88,6 +88,7 @@
   }
 </style>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/bienvenida.css">
 </head>
 <body>
 
@@ -259,6 +260,7 @@
 <script src="js/casa.js"></script>
 <script src="js/nomina.js"></script>
 <script src="js/app.js"></script>
+<script src="js/bienvenida.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const MIN_CLAVE = 12;
@@ -296,7 +298,7 @@ function mostrarApp(u){
   $("uIniciales").textContent = u.nombre.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("");
   document.title = "Cubicaciones · Grupo SIMAP";
   $("clave").value = "";
-  App.iniciar().then(() => { if(!Boveda.tieneRecuperacion()) pedirRecuperacion(); })
+  App.iniciar().then(() => { Bienvenida.mostrar(u); if(!Boveda.tieneRecuperacion()) pedirRecuperacion(); })
     .catch(() => mostrarLogin("No se pudieron abrir los datos. Intenta de nuevo."));
   reiniciarBloqueo();
 }

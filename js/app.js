@@ -350,7 +350,8 @@ const App = (() => {
 
   /* ======================= PERFIL DEL USUARIO ======================= */
   /* Profesión, teléfono y firma se guardan dentro de los datos cifrados */
-  const PERFIL_INICIAL = {"gbastidas@gruposimap.com.do": {profesion:"Arquitecto", telefono:"809-519-9405", firma:null}};
+  const PERFIL_INICIAL = {"gbastidas@gruposimap.com.do": {profesion:"Arquitecto", telefono:"809-519-9405", firma:null},
+    "fcabrera@gruposimap.com.do": {profesion:"", telefono:"", firma:null}};
   const MAX_FIRMA_MB = 5;
 
   function perfilActual(){

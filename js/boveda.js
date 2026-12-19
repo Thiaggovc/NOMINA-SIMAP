@@ -59,6 +59,13 @@ const Boveda = (() => {
   function cargar(inicial){
     const guardada = localStorage.getItem(CLAVE_LOCAL);
     boveda = guardada ? JSON.parse(guardada) : JSON.parse(JSON.stringify(inicial));
+    // Usuarios nuevos de la bóveda inicial (misma llave maestra) se agregan a la bóveda guardada,
+    // salvo los que se quitaron a propósito en esta computadora.
+    if(guardada){
+      const quitados = boveda.quitados || [];
+      const nuevos = (inicial.usuarios || []).filter(u => !quitados.includes(u.email) && !boveda.usuarios.some(x => x.email === u.email));
+      if(nuevos.length){ boveda.usuarios.push(...JSON.parse(JSON.stringify(nuevos))); persistir(); }
+    }
   }
   const persistir = () => localStorage.setItem(CLAVE_LOCAL, JSON.stringify(boveda));
 
@@ -117,6 +124,7 @@ const Boveda = (() => {
     if(!maestra) throw new Error("cerrada");
     if(email === usuario.email) throw new Error("propio");
     boveda.usuarios = boveda.usuarios.filter(u => u.email !== email);
+    boveda.quitados = [...new Set([...(boveda.quitados || []), email])];
     persistir();
   }
   /* ---------- Datos del usuario con sesión abierta ---------- */
